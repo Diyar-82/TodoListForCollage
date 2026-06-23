@@ -7,6 +7,25 @@
 </head>
 <body>
     <h1>📝 لیست کارهای روزانه</h1>
-    <p>صفحه اولیه - هنوز هیچ قابلیتی اضافه نشده</p>
+    
+    <div>
+        <input type="text" id="taskInput" placeholder="کار جدید ...">
+        <button id="addBtn">➕ افزودن</button>
+    </div>
+    
+    <ul id="todoList"></ul>
+
+    <script>
+        document.getElementById('addBtn').addEventListener('click', function() {
+            const input = document.getElementById('taskInput');
+            const value = input.value.trim();
+            if (value === '') return;
+            
+            const li = document.createElement('li');
+            li.textContent = value;
+            document.getElementById('todoList').appendChild(li);
+            input.value = '';
+        });
+    </script>
 </body>
 </html>
