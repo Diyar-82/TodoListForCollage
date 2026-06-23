@@ -21,9 +21,34 @@
         function render() {
             const ul = document.getElementById('todoList');
             ul.innerHTML = '';
-            tasks.forEach(function(task) {
+            tasks.forEach(function(task, index) {
                 const li = document.createElement('li');
-                li.textContent = task;
+                
+                const textSpan = document.createElement('span');
+                textSpan.textContent = task;
+                li.appendChild(textSpan);
+                
+                const editBtn = document.createElement('button');
+                editBtn.textContent = '✏️';
+                editBtn.onclick = function() {
+                    const newText = prompt('ویرایش:', task);
+                    if (newText && newText.trim() !== '') {
+                        tasks[index] = newText.trim();
+                        localStorage.setItem('tasks', JSON.stringify(tasks));
+                        render();
+                    }
+                };
+                li.appendChild(editBtn);
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = '🗑️';
+                deleteBtn.onclick = function() {
+                    tasks.splice(index, 1);
+                    localStorage.setItem('tasks', JSON.stringify(tasks));
+                    render();
+                };
+                li.appendChild(deleteBtn);
+                
                 ul.appendChild(li);
             });
         }
