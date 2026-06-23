@@ -16,16 +16,30 @@
     <ul id="todoList"></ul>
 
     <script>
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        
+        function render() {
+            const ul = document.getElementById('todoList');
+            ul.innerHTML = '';
+            tasks.forEach(function(task) {
+                const li = document.createElement('li');
+                li.textContent = task;
+                ul.appendChild(li);
+            });
+        }
+        
         document.getElementById('addBtn').addEventListener('click', function() {
             const input = document.getElementById('taskInput');
             const value = input.value.trim();
             if (value === '') return;
             
-            const li = document.createElement('li');
-            li.textContent = value;
-            document.getElementById('todoList').appendChild(li);
+            tasks.push(value);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            render();
             input.value = '';
         });
+        
+        render();
     </script>
 </body>
 </html>
